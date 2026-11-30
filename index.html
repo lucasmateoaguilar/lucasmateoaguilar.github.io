@@ -72,7 +72,7 @@ nav.contact{display:flex;gap:8px}
 .overlay{position:fixed;inset:0;z-index:10;overflow:auto}
 .backdrop{position:fixed;inset:0;border:0;padding:0;background:rgba(12,12,12,0.74);cursor:pointer;animation:fadeIn .25s ease both}
 .overlay.is-closing .backdrop{animation:fadeOut .25s ease both}
-.wrap{position:relative;z-index:1;display:flex;justify-content:center;padding:64px 24px;pointer-events:none;min-height:100%}
+.wrap{position:relative;z-index:1;display:flex;justify-content:center;align-items:flex-start;padding:64px 24px;pointer-events:none;min-height:100%}
 .book{perspective:2200px;animation:bookIn .25s cubic-bezier(.2,.75,.25,1) both;display:flex;flex-wrap:wrap;width:100%;max-width:1240px;pointer-events:auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,0.45));margin:0 auto}
 .overlay.is-closing .book{animation:bookOut .25s ease both}
 .page-l{flex:1 1 440px;min-width:0;min-height:var(--lmin,660px);justify-content:var(--ljust,flex-start);box-sizing:border-box;padding:28px;background:#FBFAF7;border-radius:6px 0 0 6px;box-shadow:inset -22px 0 28px -22px rgba(0,0,0,0.28);display:flex;flex-direction:column;gap:12px;transform-origin:right center;animation:openL .25s cubic-bezier(.2,.75,.25,1) both}
@@ -88,19 +88,35 @@ nav.contact{display:flex;gap:8px}
 .facts{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;font-size:13px}
 .facts dt{color:#55524E}
 .facts dd{margin:4px 0 0;font-weight:500}
-.learn{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;border-top:1px solid #E2DED7}
+.learn{margin-top:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;border-top:1px solid #E2DED7}
 .learn span{font-family:'Space Grotesk',Inter,sans-serif;font-size:24px;font-weight:500}
 .case{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border-radius:4px;background:#D23A1F;color:#FFFFFF;font-size:15px;font-weight:600;text-decoration:none}
 .case:hover{color:#FFFFFF;opacity:.92}
 
-/* Book photos */
-.thumb{flex:1 1 0;position:relative;border:0;padding:0;border-radius:3px;cursor:pointer;font:inherit;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:#3A3835;transition:transform .18s ease,box-shadow .18s ease}
+/* Book photos (layout from the live page before the rewrite) */
+.page-l.centered{min-height:0;justify-content:center}
+.gallery-top{display:flex;gap:12px;flex:1 1 auto;min-height:440px}
+.main-img{flex:1 1 0;min-width:0;position:relative;overflow:hidden;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#3A3835}
+.side{width:132px;display:flex;flex-direction:column;gap:12px}
+.bottom{display:flex;gap:12px;height:128px}
+.thumb{flex:1 1 0;position:relative;border:0;padding:0;border-radius:3px;cursor:pointer;overflow:hidden;font:inherit;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:#3A3835;transition:transform .18s ease,box-shadow .18s ease}
 .thumb:hover,.thumb:focus-visible{transform:scale(1.05);z-index:2;box-shadow:0 8px 18px rgba(0,0,0,.2)}
-.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:3px;display:block}
 .thumb.sel::after{content:"";position:absolute;inset:0;border:2px solid #161616;border-radius:3px}
+.main-img.fit{display:block}
+.main-img.fit img{position:static;width:100%;height:auto;border-radius:3px;display:block}
+.main-img img,.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.photo-wrap{display:flex}
+.photo-frame{flex:1 1 0;min-width:0;aspect-ratio:1176 / 1431;display:flex;align-items:center;overflow:hidden;border-radius:3px;background:#FBFAF7;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#3A3835}
+.photo-frame img{width:100%;height:auto;border-radius:3px;display:block}
+.photo-empty{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
 .thumb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:110px;gap:12px}
-.frame{position:relative;overflow:hidden;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#3A3835}
-.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.logo-box{display:block;overflow:hidden;border-radius:3px}
+.logo-box.wide{aspect-ratio:16 / 9}
+.logo-box.wide img{width:100%;height:100%;object-fit:cover;transform:scale(1.8);display:block}
+.logo-box.square{aspect-ratio:1 / 1;display:flex;align-items:center;justify-content:center;background:#DCEAF6}
+.logo-box.square img{width:62%;height:auto;display:block}
+.work-stack{display:flex;flex-direction:column;gap:12px}
+.slide{width:100%;height:auto;border-radius:3px;display:block}
 
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes fadeOut{from{opacity:1}to{opacity:0}}
@@ -305,40 +321,44 @@ function bookModel(id, imgIdx) {
   return { p, imgs, side, oldSide, oldBottom, isWork, gallery };
 }
 
-function thumbHTML(t, selIdx) {
+function thumbHTML(t) {
   return `<button class="thumb${t.sel ? ' sel' : ''}" data-thumb="${t.pick}" data-toggle="${t.toggle}" aria-label="Show ${esc(t.label)}" style="background:${t.color}">
-    ${esc(t.label)}${t.hasSrc ? `<img src="${esc(t.src)}" alt="${esc(t.alt)}" style="object-position:${t.pos}">` : ''}
+    ${esc(t.label)}${t.hasSrc ? `<img src="${esc(t.src)}" alt="${esc(t.alt)}">` : ''}
   </button>`;
 }
 
 function leftHTML(id, imgIdx) {
   const m = bookModel(id, imgIdx);
   const p = m.p;
-  const main = m.imgs[imgIdx] || m.imgs[0];
+  const it = m.imgs[imgIdx] || m.imgs[0];
   if (id === 'autodog') {
-    return `<div style="display:flex">
-        <div class="frame" style="flex:1 1 0;min-width:0;aspect-ratio:1176 / 1431;background:#FBFAF7">${main.hasSrc ? `<img src="${esc(main.src)}" alt="${esc(main.alt)}">` : `<span style="background:${main.color};width:100%;height:100%;display:flex;align-items:center;justify-content:center">[${esc(main.label)}]</span>`}</div>
-      </div>
+    const frame = it.hasSrc
+      ? `<div class="photo-frame"><img src="${esc(it.src)}" alt="${esc(it.alt)}"></div>`
+      : `<div class="photo-frame"><span class="photo-empty" style="background:${it.color}">[${esc(it.label)}]</span></div>`;
+    return `<div class="photo-wrap">${frame}</div>
       <div class="thumb-grid">${m.side.map((t) => thumbHTML(t)).join('')}</div>`;
   }
   if (m.isWork) {
     if (id === 'work1') {
-      return `<div style="display:flex;flex-direction:column;gap:12px">
-        <span style="display:block;aspect-ratio:16 / 9;overflow:hidden;border-radius:3px"><img src="images/spa.png" alt="SPA, Systems Planning and Analysis logo" style="width:100%;height:100%;object-fit:cover;transform:scale(1.8);display:block"></span>
-        <img src="images/spa-slide.jpg" alt="SPA Program slide: Hypersonic Alternate Navigation" style="width:100%;height:auto;border-radius:3px;display:block">
+      return `<div class="work-stack">
+        <span class="logo-box wide"><img src="images/spa.png" alt="SPA, Systems Planning and Analysis logo"></span>
+        <img class="slide" src="images/spa-slide.jpg" alt="SPA Program slide: Hypersonic Alternate Navigation, with project description, objectives and a diagram of navigation sources by increasing uncertainty">
       </div>`;
     }
-    return `<div style="display:flex;flex-direction:column;gap:12px">
-      <span style="display:flex;align-items:center;justify-content:center;aspect-ratio:1 / 1;border-radius:3px;background:#DCEAF6"><img src="images/smx.png" alt="SMX logo" style="width:62%;height:auto;display:block"></span>
+    return `<div class="work-stack">
+      <span class="logo-box square"><img src="images/smx.png" alt="SMX logo"></span>
     </div>`;
   }
-  // Photo books: main photo, thumbnails on the right, row below.
-  const mainCell = `<div class="frame" style="flex:1 1 0;min-width:0;background:${main.color}">${main.hasSrc ? `<img src="${esc(main.src)}" alt="${esc(main.alt)}">` : `[${esc(main.label)}]`}</div>`;
-  return `<div style="display:flex;gap:12px;flex:1 1 auto;min-height:440px">
-      ${mainCell}
-      <div style="width:132px;display:flex;flex-direction:column;gap:12px">${m.oldSide.filter((t) => t).map((t) => thumbHTML(t)).join('')}</div>
+  const isGallery = !!m.gallery;
+  const sideIdx = isGallery ? [1, 2, 3, 4] : [0, 1, 2, 3];
+  const bottomIdx = isGallery ? [5, 6, 7, 8] : [4, 5, 6];
+  const side = sideIdx.filter((i) => m.imgs[i]).map((i) => thumbHTML(m.imgs[i]));
+  const bottom = bottomIdx.filter((i) => m.imgs[i]).map((i) => thumbHTML(m.imgs[i]));
+  return `<div class="gallery-top">
+      <div class="main-img" style="background:${it.color}">[${esc(it.label)}]${it.hasSrc ? `<img src="${esc(it.src)}" alt="${esc(it.alt)}">` : ''}</div>
+      <div class="side">${side.join('')}</div>
     </div>
-    <div style="display:flex;gap:12px;height:128px">${m.oldBottom.map((t) => thumbHTML(t)).join('')}</div>`;
+    <div class="bottom">${bottom.join('')}</div>`;
 }
 
 function renderLeft() {
