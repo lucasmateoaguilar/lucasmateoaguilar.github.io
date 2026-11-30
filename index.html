@@ -3,397 +3,209 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lucas Mateo Aguilar | Portfolio</title>
+<title>Lucas Mateo Aguilar, Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap">
 <style>
-  :root {
-    --ground: #F4F2EE;
-    --paper: #FBFAF7;
-    --ink: #161616;
-    --ink-2: #4A4744;
-    --ink-3: #55524E;
-    --red: #D23A1F;
-    --intro: #CFE3C8;
-    --display: 'Space Grotesk', Inter, sans-serif;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--ground); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
-  a { color: var(--ink); }
-  a:hover { color: #E5482D; }
-  .red { color: var(--red); }
+*{box-sizing:border-box}
+body{margin:0;background:#F4F2EE;color:#161616;font-family:Inter,system-ui,sans-serif}
+a{color:#161616}
+a:hover{color:#E5482D}
+.page{max-width:1440px;margin:0 auto;padding:40px 40px 0;position:relative}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:32px}
+h1{margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:40px;font-weight:600;letter-spacing:-0.02em}
+h1 .red{color:#D23A1F}
+nav.contact{display:flex;gap:8px}
+.icon-link{background:transparent;width:44px;height:44px;border-radius:22px;display:inline-flex;align-items:center;justify-content:center;color:#161616;transition:color .15s ease,background .15s ease;border:0;padding:0;cursor:pointer;font:inherit;text-decoration:none}
+.icon-link:hover,.icon-link:focus-visible{color:#D23A1F;background:#E9E5DE}
 
-  .wrap { max-width: 1440px; margin: 0 auto; padding: 40px 40px 64px; }
-  @media (max-width: 640px) { .wrap { padding: 24px 16px 48px; } }
+/* Grid: tile heights are designed at 1360px and scale with the grid width */
+.grid-main{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;position:relative;container-type:inline-size}
+.cw{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:16px}
+.rw{display:flex;gap:16px}
+@media (max-width:799px){
+  .grid-main{display:grid !important;grid-template-columns:1fr 1fr;align-items:start}
+  .cw,.rw{display:contents !important}
+}
 
-  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 32px; }
-  header h1 { margin: 0; font-family: var(--display); font-size: 40px; font-weight: 600; letter-spacing: -0.02em; }
+/* Intro tile */
+.intro{flex:1 1 0;min-width:0;border-radius:18px;background:#CFE3C8;padding:14px;display:flex;flex-direction:column;gap:14px;text-decoration:none;color:#161616;box-sizing:border-box}
+.intro:hover{color:#161616}
+.intro .photo{flex:1 1 auto;min-height:0;border-radius:12px;background:#EAE6DF;overflow:hidden;display:block}
+.intro .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.intro .hello{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 12px;border-radius:12px;background:rgba(251,250,247,0.94);font-family:'Space Grotesk',Inter,sans-serif;font-size:26px;font-weight:600;letter-spacing:-0.01em}
+.intro .hello .red{color:#D23A1F}
 
-  /* Contact icons (email copies the address, LinkedIn opens the profile) */
-  .contact { display: flex; gap: 8px; }
-  .icon-link {
-    display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
-    border: 0; border-radius: 22px; background: transparent; color: var(--ink); cursor: pointer; font: inherit;
-    text-decoration: none; transition: color .15s ease, background .15s ease;
-  }
-  .icon-link:hover, .icon-link:focus-visible { color: var(--red); background: #E9E5DE; }
+/* Project tiles */
+.tile{flex:1 1 0;min-width:0;position:relative;border:0;padding:0;border-radius:4px;cursor:pointer;font:inherit;color:#161616;text-align:left;display:block;transition:transform .2s ease,box-shadow .2s ease;will-change:transform}
+.tile:hover,.tile:focus-visible{transform:scale(1.03);z-index:2;box-shadow:0 14px 32px rgba(0,0,0,.18)}
+.tile.soon{cursor:default}
+.tile.soon:hover,.tile.soon:focus-visible{transform:none;box-shadow:none}
+.tile .fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:4px;display:block}
+.tile .stools-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;display:block;transition:filter .2s ease}
+.tile.stools-tile{background:transparent !important}
+.tile.stools-tile .stools-img{object-fit:contain !important}
+.tile.stools-tile .tile-cap{display:none !important}
+.tile.stools-tile:hover,.tile.stools-tile:focus-visible{box-shadow:none}
+.tile.stools-tile:hover .stools-img,.tile.stools-tile:focus-visible .stools-img{filter:drop-shadow(0 6px 14px rgba(0,0,0,.07)) drop-shadow(0 20px 48px rgba(0,0,0,.14))}
+.tile-cap{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:3px;background:rgba(251,250,247,0.94);font-size:13px}
+.tile-cap b{font-weight:600}
+.tile-cap span{color:#55524E}
+.band-clip{position:absolute;inset:0;overflow:hidden;border-radius:4px;pointer-events:none;display:block}
+.band{position:absolute;left:50%;top:56.3%;width:170%;transform:translate(-50%,-50%) rotate(-20deg);background:#D23A1F;color:#FFFFFF;text-align:center;padding:14px 0;white-space:nowrap;font-family:'Space Grotesk',Inter,sans-serif;font-size:22px;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;box-shadow:0 6px 18px rgba(0,0,0,0.25)}
+.sticker{position:absolute;left:50%;bottom:2.2%;transform:translateX(-50%);background:#D23A1F;color:#FFFFFF;padding:7px 22px;white-space:nowrap;font-family:'Space Grotesk',Inter,sans-serif;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;clip-path:polygon(6px 0%, calc(100% - 6px) 0%, 100% 16.67%, calc(100% - 6px) 33.33%, 100% 50%, calc(100% - 6px) 66.67%, 100% 83.33%, calc(100% - 6px) 100%, 6px 100%, 0% 83.33%, 6px 66.67%, 0% 50%, 6px 33.33%, 0% 16.67%);pointer-events:none}
 
-  /* Grid */
-  .grid { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
-  .col { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
-  .row { display: flex; gap: 16px; }
-  /* Tiles scale with the grid width; below 800px the grid drops to two columns. */
-  .grid { container-type: inline-size; }
-  @media (max-width: 799px) {
-    .grid { display: grid !important; grid-template-columns: 1fr 1fr; align-items: start; }
-    .col, .row { display: contents !important; }
-  }
-  /* Frame tiles show their whole image on the page background, with no caption. */
-  .tile.frame { background: transparent !important; }
-  .tile.frame .caption { display: none; }
-  .tile.frame:hover, .tile.frame:focus-visible { box-shadow: none; }
-  .tile.frame .img-wrap img { object-fit: contain; transition: filter .2s ease; }
-  .tile.frame:hover .img-wrap img, .tile.frame:focus-visible .img-wrap img { filter: drop-shadow(0 6px 14px rgba(0,0,0,.07)) drop-shadow(0 20px 48px rgba(0,0,0,.14)); }
-  .logos-wrap { position: relative; margin-top: 16px; }
-  .logos-banner { display: block; width: 100%; height: auto; }
-  /* Transparent hit zones over each logo in the banner. */
-  .logo-hit { position: absolute; top: 0; bottom: 0; background: none; border: 0; padding: 0; cursor: pointer; border-radius: 4px; }
-  .logo-hit:hover, .logo-hit:focus-visible { background: rgba(0,0,0,.04); outline: none; }
-  .logo-hit:focus-visible { box-shadow: 0 0 0 2px rgba(0,0,0,.3); }
+/* Logo banner */
+.logos-wrap{position:relative;margin-top:16px}
+.logos-wrap img{width:100%;height:auto;display:block}
+.logo-hit{position:absolute;top:0;bottom:0;background:none;border:0;padding:0;cursor:pointer;border-radius:4px}
+.logo-hit:hover,.logo-hit:focus-visible{background:rgba(0,0,0,.04);outline:none}
+.logo-hit:focus-visible{box-shadow:0 0 0 2px rgba(0,0,0,.3)}
 
-  .tile {
-    flex: 1 1 0; min-width: 0; position: relative; border: 0; padding: 0; border-radius: 4px;
-    cursor: pointer; font: inherit; color: var(--ink); text-align: left; overflow: hidden;
-    transition: transform .2s ease, box-shadow .2s ease; will-change: transform;
-  }
-  .tile:hover, .tile:focus-visible { transform: scale(1.03); z-index: 2; box-shadow: 0 14px 32px rgba(0,0,0,.18); }
-  /* Coming soon tiles don't grow on hover and don't open. */
-  .tile.soon { cursor: default; }
-  .tile.soon:hover, .tile.soon:focus-visible { transform: none; box-shadow: none; }
-  .tile .img-wrap { position: absolute; inset: 0; overflow: hidden; }
-  .tile .img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
-  .tile .logo-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-  .tile .logo-wrap img { width: 60%; height: 50%; object-fit: contain; object-position: 50% 50%; display: block; }
-  .tile.has-img .placeholder { display: none; }
-  .tile .placeholder {
-    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #3A3835;
-  }
-  .caption {
-    position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; flex-wrap: wrap;
-    justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 3px;
-    background: rgba(251,250,247,0.94); font-size: 13px;
-  }
-  .caption b { font-weight: 600; }
-  .caption span { color: var(--ink-3); }
+/* Toast */
+.toast{position:fixed;left:50%;bottom:56px;transform:translateX(-50%);z-index:30;display:none;align-items:center;gap:10px;padding:12px 18px 12px 14px;border-radius:999px;background:#FFFFFF;color:#161616;font-size:15px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,0.18),0 0 0 1px rgba(0,0,0,0.06);white-space:nowrap}
+.toast.show{display:flex;animation:toastIn .2s ease both}
+.toast .check{width:24px;height:24px;border-radius:12px;background:#2E9E5B;display:inline-flex;align-items:center;justify-content:center;flex:none}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
 
-  /* Coming soon band, tilted across the tile */
-  .banner-wrap { position: absolute; inset: 0; overflow: hidden; border-radius: 4px; pointer-events: none; }
-  .banner {
-    position: absolute; left: 50%; width: 170%; transform: translate(-50%, -50%) rotate(-20deg);
-    background: var(--red); color: #FFFFFF; text-align: center; padding: 14px 0; white-space: nowrap;
-    font-family: var(--display); font-size: 22px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
-  }
-  /* Small red zigzag-edged sticker along the bottom of a tile */
-  .sticker {
-    position: absolute; left: 50%; bottom: 2.2%; transform: translateX(-50%);
-    background: var(--red); color: #FFFFFF; padding: 7px 22px; white-space: nowrap;
-    font-family: var(--display); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
-    clip-path: polygon(6px 0%, calc(100% - 6px) 0%, 100% 16.67%, calc(100% - 6px) 33.33%, 100% 50%, calc(100% - 6px) 66.67%, 100% 83.33%, calc(100% - 6px) 100%, 6px 100%, 0% 83.33%, 6px 66.67%, 0% 50%, 6px 33.33%, 0% 16.67%);
-  }
+/* Book overlay */
+.overlay{position:fixed;inset:0;z-index:10;overflow:auto}
+.backdrop{position:fixed;inset:0;border:0;padding:0;background:rgba(12,12,12,0.74);cursor:pointer;animation:fadeIn .25s ease both}
+.overlay.is-closing .backdrop{animation:fadeOut .25s ease both}
+.wrap{position:relative;z-index:1;display:flex;justify-content:center;padding:64px 24px;pointer-events:none;min-height:100%}
+.book{perspective:2200px;animation:bookIn .25s cubic-bezier(.2,.75,.25,1) both;display:flex;flex-wrap:wrap;width:100%;max-width:1240px;pointer-events:auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,0.45));margin:0 auto}
+.overlay.is-closing .book{animation:bookOut .25s ease both}
+.page-l{flex:1 1 440px;min-width:0;min-height:var(--lmin,660px);justify-content:var(--ljust,flex-start);box-sizing:border-box;padding:28px;background:#FBFAF7;border-radius:6px 0 0 6px;box-shadow:inset -22px 0 28px -22px rgba(0,0,0,0.28);display:flex;flex-direction:column;gap:12px;transform-origin:right center;animation:openL .25s cubic-bezier(.2,.75,.25,1) both}
+.page-r{flex:var(--rflex,1) 1 440px;min-width:0;min-height:660px;box-sizing:border-box;padding:40px 44px;background:#FBFAF7;border-radius:0 6px 6px 0;box-shadow:inset 22px 0 28px -22px rgba(0,0,0,0.22);display:flex;flex-direction:column;gap:20px;position:relative;transform-origin:left center;animation:openR .25s cubic-bezier(.2,.75,.25,1) both}
+.overlay.is-closing .page-l{animation:closeL .25s ease both}
+.overlay.is-closing .page-r{animation:closeR .25s ease both}
+.page-r .close{position:absolute;top:16px;right:16px;width:44px;height:44px;border:0;border-radius:22px;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#161616}
+.page-r .close:hover{background:#E9E5DE}
+.kind{margin:0;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#55524E}
+.book h2{margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:44px;line-height:1.05;font-weight:600;letter-spacing:-0.02em}
+.blurb{margin:0;font-size:18px;line-height:1.5;color:#2A2826}
+.para{margin:0;font-size:15px;line-height:1.65;color:#4A4744}
+.facts{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;font-size:13px}
+.facts dt{color:#55524E}
+.facts dd{margin:4px 0 0;font-weight:500}
+.learn{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;border-top:1px solid #E2DED7}
+.learn span{font-family:'Space Grotesk',Inter,sans-serif;font-size:24px;font-weight:500}
+.case{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border-radius:4px;background:#D23A1F;color:#FFFFFF;font-size:15px;font-weight:600;text-decoration:none}
+.case:hover{color:#FFFFFF;opacity:.92}
 
-  /* Intro block (no hover) */
-  .intro {
-    flex: 1 1 0; min-width: 0; border-radius: 18px; background: var(--intro); padding: 14px;
-    display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: var(--ink);
-  }
-  .intro:hover { color: var(--ink); }
-  .intro .photo { flex: 1 1 auto; min-height: 0; border-radius: 12px; background: #EAE6DF; overflow: hidden; }
-  .intro .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
-  .intro .hello {
-    padding: 10px 12px; border-radius: 12px; background: rgba(251,250,247,0.94);
-    font-family: var(--display); font-size: 26px; font-weight: 600; letter-spacing: -0.01em;
-  }
+/* Book photos */
+.thumb{flex:1 1 0;position:relative;border:0;padding:0;border-radius:3px;cursor:pointer;font:inherit;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:#3A3835;transition:transform .18s ease,box-shadow .18s ease}
+.thumb:hover,.thumb:focus-visible{transform:scale(1.05);z-index:2;box-shadow:0 8px 18px rgba(0,0,0,.2)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:3px;display:block}
+.thumb.sel::after{content:"";position:absolute;inset:0;border:2px solid #161616;border-radius:3px}
+.thumb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:110px;gap:12px}
+.frame{position:relative;overflow:hidden;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#3A3835}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 
-  /* Section heading inside the grid */
-  .section-heading {
-    flex: 1 1 0; min-width: 0; margin: 0; display: flex; align-items: center; justify-content: flex-end; text-align: right;
-    font-family: var(--display); font-size: 40px; line-height: 1; font-weight: 600; letter-spacing: -0.02em; color: var(--ink);
-  }
-
-  /* Copied toast */
-  .toast {
-    display: none; position: fixed; left: 50%; bottom: 56px; z-index: 20; transform: translateX(-50%);
-    align-items: center; gap: 10px; padding: 12px 18px 12px 14px; border-radius: 999px;
-    background: #FFFFFF; color: var(--ink); font-size: 15px; font-weight: 500; white-space: nowrap;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06);
-  }
-  .toast.show { display: flex; animation: toastIn .2s ease both; }
-  .toast .check {
-    width: 24px; height: 24px; border-radius: 12px; background: #2E9E5B; flex: none;
-    display: inline-flex; align-items: center; justify-content: center;
-  }
-
-  /* Book overlay */
-  .overlay { position: fixed; inset: 0; z-index: 10; overflow-y: auto; }
-  .overlay[hidden] { display: none; }
-  .backdrop { position: fixed; inset: 0; border: 0; padding: 0; background: rgba(12,12,12,0.74); cursor: pointer; animation: fadeIn .25s ease both; }
-  .stage { position: relative; display: flex; justify-content: center; padding: 64px 24px; pointer-events: none; }
-  .book {
-    display: flex; flex-wrap: wrap; width: 100%; max-width: 1240px; pointer-events: auto;
-    filter: drop-shadow(0 30px 60px rgba(0,0,0,0.45));
-    perspective: 2200px; animation: bookIn .25s cubic-bezier(.2,.75,.25,1) both;
-  }
-  .page-l, .page-r { flex: 1 1 440px; min-width: 0; min-height: 660px; background: var(--paper); }
-  .page-l {
-    padding: 28px; border-radius: 6px 0 0 6px; box-shadow: inset -22px 0 28px -22px rgba(0,0,0,0.28);
-    display: flex; flex-direction: column; gap: 12px;
-    transform-origin: right center; animation: openL .25s cubic-bezier(.2,.75,.25,1) both;
-  }
-  .page-l.centered { min-height: 0; justify-content: center; }
-  .page-r {
-    position: relative; padding: 40px 44px; border-radius: 0 6px 6px 0; box-shadow: inset 22px 0 28px -22px rgba(0,0,0,0.22);
-    display: flex; flex-direction: column; gap: 20px;
-    transform-origin: left center; animation: openR .25s cubic-bezier(.2,.75,.25,1) both;
-  }
-  .is-closing .backdrop { animation: fadeOut .25s ease both; }
-  .is-closing .book { animation: bookOut .25s ease both; }
-  .is-closing .page-l { animation: closeL .25s ease both; }
-  .is-closing .page-r { animation: closeR .25s ease both; }
-
-  /* Book, standard layout: big photo, column of 4, row below */
-  .gallery-top { display: flex; gap: 12px; flex: 1 1 auto; min-height: 440px; }
-  .main-img {
-    flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; border-radius: 3px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #3A3835;
-  }
-  .side { width: 132px; display: flex; flex-direction: column; gap: 12px; }
-  .bottom { display: flex; gap: 12px; height: 128px; }
-  .thumb {
-    flex: 1 1 0; position: relative; border: 0; padding: 0; border-radius: 3px; cursor: pointer; overflow: hidden;
-    font: inherit; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: #3A3835;
-    transition: transform .18s ease, box-shadow .18s ease;
-  }
-  .thumb:hover, .thumb:focus-visible { transform: scale(1.05); z-index: 2; box-shadow: 0 8px 18px rgba(0,0,0,.2); }
-  .thumb.sel::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--ink); border-radius: 3px; }
-  .main-img img, .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
-
-  /* Book, AutoDog layout: full-width photo (frame takes the photo's shape), 4 thumbnails below */
-  .photo-wrap { display: flex; }
-  .photo-frame {
-    flex: 1 1 0; min-width: 0; aspect-ratio: 1176 / 1431; display: flex; align-items: center; overflow: hidden;
-    border-radius: 3px; background: var(--paper); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #3A3835;
-  }
-  .photo-frame img { width: 100%; height: auto; border-radius: 3px; display: block; }
-  .photo-frame .photo-empty { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
-  .thumb-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 110px; gap: 12px; }
-
-  /* Book, work layout: logo (and SPA program slide) */
-  .logo-box { display: block; overflow: hidden; border-radius: 3px; }
-  .logo-box.wide { aspect-ratio: 16 / 9; }
-  .logo-box.wide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.8); display: block; }
-  .logo-box.square { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; background: #DCEAF6; }
-  .logo-box.square img { width: 62%; height: auto; display: block; }
-  .slide { width: 100%; height: auto; border-radius: 3px; display: block; }
-  .work-stack { display: flex; flex-direction: column; gap: 12px; }
-
-  .close {
-    position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border: 0; border-radius: 22px;
-    background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--ink);
-  }
-  .close:hover { background: rgba(0,0,0,.06); }
-  .kind { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
-  .page-r h2 { margin: 0; font-family: var(--display); font-size: 44px; line-height: 1.05; font-weight: 600; letter-spacing: -0.02em; }
-  .blurb { margin: 0; font-size: 18px; line-height: 1.5; color: #2A2826; }
-  .body { margin: 0; font-size: 15px; line-height: 1.65; color: var(--ink-2); }
-  dl { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; font-size: 13px; }
-  dt { color: var(--ink-3); }
-  dd { margin: 4px 0 0; font-weight: 500; }
-  .learn { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; border-top: 1px solid #E2DED7; }
-  .learn[hidden] { display: none; }
-  .learn span { font-family: var(--display); font-size: 24px; font-weight: 500; }
-  .cta {
-    display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 22px; border-radius: 4px;
-    background: var(--red); color: #fff; font-size: 15px; font-weight: 600; text-decoration: none;
-  }
-  .cta:hover { color: #fff; background: #B8301A; }
-
-  @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
-  @keyframes fadeOut { from { opacity: 1 } to { opacity: 0 } }
-  @keyframes bookIn { from { opacity: 0; transform: scale(.92) translateY(16px) } to { opacity: 1; transform: none } }
-  @keyframes bookOut { from { opacity: 1; transform: none } to { opacity: 0; transform: scale(.94) translateY(12px) } }
-  @keyframes openL { from { transform: rotateY(85deg) } to { transform: rotateY(0) } }
-  @keyframes openR { from { transform: rotateY(-85deg) } to { transform: rotateY(0) } }
-  @keyframes closeL { from { transform: rotateY(0) } to { transform: rotateY(85deg) } }
-  @keyframes closeR { from { transform: rotateY(0) } to { transform: rotateY(-85deg) } }
-  @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 10px) } to { opacity: 1; transform: translate(-50%, 0) } }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
-  }
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+@keyframes bookIn{from{opacity:0;transform:scale(.92) translateY(16px)}to{opacity:1;transform:none}}
+@keyframes bookOut{from{opacity:1;transform:none}to{opacity:0;transform:scale(.94) translateY(12px)}}
+@keyframes openL{from{transform:rotateY(85deg)}to{transform:rotateY(0)}}
+@keyframes openR{from{transform:rotateY(-85deg)}to{transform:rotateY(0)}}
+@keyframes closeL{from{transform:rotateY(0)}to{transform:rotateY(85deg)}}
+@keyframes closeR{from{transform:rotateY(0)}to{transform:rotateY(-85deg)}}
+@media (prefers-reduced-motion: reduce){.toast.show{animation:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="page">
   <header>
-    <h1>Lucas <span class="red">Mateo</span> Aguilar</h1>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <h1>Lucas <span class="red">Mateo</span> Aguilar</h1>
+    </div>
     <nav class="contact" aria-label="Contact">
-      <button class="icon-link" id="copy-email" aria-label="Copy email address lucasa24@vt.edu" title="Copy lucasa24@vt.edu">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"></rect><path d="M3.5 6.5l8.5 6.5 8.5-6.5"></path></svg>
+      <button class="icon-link" data-copy aria-label="Copy email address lucasa24@vt.edu" title="Copy lucasa24@vt.edu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"></rect><path d="M3.5 6.5l8.5 6 8.5-6"></path></svg>
       </button>
-      <a class="icon-link" href="https://www.linkedin.com/in/lucas-mateo-aguilar-a569a3209/?skipRedirect=true&amp;contentTrackingId=bNIbIoYkT8ivW4xP85RH%2BA%3D%3D&amp;viewName=premium-nav-upsell-text&amp;upsellOrderOrigin=Tracking%3Av1%3Apremium_nav_upsell_text%3ANav%3AIn-Product" target="_blank" rel="noopener" aria-label="Mateo on LinkedIn" title="LinkedIn">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="2.5"></rect><path d="M8 10.5v6M8 7.6v.01M12 16.5v-6M12 13c0-1.6 1-2.6 2.4-2.6S16.5 11.4 16.5 13v3.5"></path></svg>
+      <a class="icon-link" href="https://www.linkedin.com/in/lucas-mateo-aguilar-a569a3209/?skipRedirect=true&amp;contentTrackingId=bNIbIoYkT8ivW4xP85RH%2BA%3D%3D&amp;viewName=premium-nav-upsell-text&amp;upsellOrderOrigin=Tracking%3Av1%3Apremium_nav_upsell_text%3ANav%3AIn-Product" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="2.5"></rect><path d="M8 10.5v6M8 7.5v.01M12 16.5v-6M12 13c0-1.5 1-2.5 2.5-2.5S17 11.5 17 13v3.5"></path></svg>
       </a>
     </nav>
   </header>
-  <main class="grid" id="grid"></main>
+
+  <main class="grid-main" id="grid"></main>
+
   <div class="logos-wrap">
-    <img class="logos-banner" src="images/logos-banner.png" alt="Logos for SPA, SMX and Virginia Tech National Security Institute">
-    <button class="logo-hit" data-id="spa" aria-label="Open SPA project" style="left:0;width:27%"></button>
-    <button class="logo-hit" data-id="smx" aria-label="Open SMX project" style="left:33%;width:26%"></button>
-    <button class="logo-hit" data-id="spa" aria-label="Open SPA project through National Security Institute" style="left:64%;width:36%"></button>
+    <img src="images/logos-banner.png" alt="Logos for SPA, SMX and Virginia Tech National Security Institute">
+    <button class="logo-hit" data-open="work1" aria-label="Open SPA project" style="left:0;width:27%"></button>
+    <button class="logo-hit" data-open="work2" aria-label="Open SMX project" style="left:33%;width:26%"></button>
+    <button class="logo-hit" data-open="work1" aria-label="Open SPA project through National Security Institute" style="left:64%;width:36%"></button>
   </div>
 </div>
 
-<div class="toast" id="toast" role="status">
-  <span class="check">
-    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"></path></svg>
-  </span>
-  Copied to clipboard
-</div>
+<div class="toast" id="toast" role="status"><span class="check"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"></path></svg></span>Copied to clipboard</div>
 
-<div class="overlay" id="overlay" hidden>
-  <button class="backdrop" id="backdrop" aria-label="Close project" tabindex="-1"></button>
-  <div class="stage">
-    <div class="book" role="dialog" aria-modal="true" aria-labelledby="book-title">
-      <section class="page-l" id="page-l"></section>
-      <section class="page-r" id="page-r">
-        <button class="close" id="close" aria-label="Close project">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>
-        </button>
-        <p class="kind" id="book-kind"></p>
-        <h2 id="book-title"></h2>
-        <p class="blurb" id="book-blurb"></p>
-        <p class="body" id="book-writeup"></p>
-        <p class="body" id="book-process"></p>
-        <p class="body" id="book-outcome"></p>
-        <dl>
-          <div><dt>Role</dt><dd id="book-role"></dd></div>
-          <div><dt>Team</dt><dd id="book-team"></dd></div>
-          <div><dt>Skills used</dt><dd id="book-tools"></dd></div>
-        </dl>
-        <div class="learn" id="learn" hidden>
-          <span>Learn more</span>
-          <a href="#" class="cta" id="book-cta">
-            <span id="book-cta-text"></span>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-          </a>
-        </div>
-      </section>
-    </div>
-  </div>
-</div>
+<div id="overlay-root"></div>
 
 <script>
-// ---------- Content: edit your projects here ----------
-// img: the tile's image (a file in the images folder), or null for a colored placeholder.
-// logo: true shows the image smaller and fully visible (not cropped), centered on the tile color.
-// zoom: crops in closer, e.g. 1.8 shows the image 1.8 times bigger.
-// soon: a "Coming soon" band across the tile. The tile can't be opened.
-// layout: how the book's photos are arranged.
-//   feature  one large photo with thumbnails below (AutoDog)
-//   gallery  big photo, column of 4 on the right, row of 4 below
-//   work     logo, plus an optional program slide (SPA, SMX)
-//   slots    photos by slot (0 Hero shot, 1 Sketch, 2 Prototype, 3 Detail, 4 Testing, 5 In use, 6 Final)
-// gallery: photos for the book, in order.
-// bookImages: for "slots" books, photos by slot number.
+// ---------- Content (from Mockup 143) ----------
 const PROJECTS = {
-  jeans: {
-    title: 'Custom Garment Design', kind: 'Materials and processes lab', photo: 'Before and after', color: '#B4C0D3',
-    blurb: 'Upcycling oversized pants into custom fit jeans.',
-    img: 'images/custom-garment.jpg', soon: { date: '12/18', top: '56.3%' },
-    layout: 'slots', bookImages: { 1: 'images/custom-garment.jpg' }
-  },
-  stools: {
-    title: 'Finline Stools', kind: 'Studio Project', photo: 'Stools', color: '#C4BFD6',
-    blurb: 'A three legged stool in cherry and blued steel, designed to hold one person and pack into a shoebox.',
-    writeup: 'The brief for our industrial design summer studio was to build something that holds the weight of one person, made for ourselves, with every piece fitting inside a shoebox.',
-    process: 'Our team of three sketched ideas, built cardboard mockups, and made a low fidelity prototype together. I modeled the design in 3D to get the proportions right. Then each of us designed and built our own stool. For mine, I welded and bent the steel tube legs, CNC machined parts, and tested different woods, stains and finishes. I settled on a cherry leg, blued steel legs, and a black washed top that still lets the grain show through.',
-    outcome: 'I use my stool every day as my coffee table by the couch. It was my second woodworking project and my first time designing alongside artists instead of only engineers.',
-    role: 'Design & fabrication',
-    team: 'Team of 3 with Julia Hocker and Alyssa Rasinski, math and creative design majors',
-    tools: 'Fusion 360, CAM, MIG welding, woodworking, CMF testing, 3D printing, cardboard prototyping',
-    img: 'images/finline-poster.png', frame: true, layout: 'gallery',
-    gallery: ['images/finline-stools.jpg', 'images/stools-2.jpg', 'images/stools-3.jpg', 'images/stools-4.jpg',
-              'images/stools-5.jpg', 'images/stools-6.jpg', 'images/stools-7.jpg', 'images/stools-8.jpg', 'images/stools-9.jpg']
-  },
-  ide: {
-    title: 'Systems IDE', kind: 'UI/UX Design', photo: 'Image', color: '#BFCBC2',
-    blurb: '[One line summary of the project.]',
-    img: 'images/agnostic-ide.webp', alt: 'Agnostic IDE', frame: true,
-    soon: { date: '12/18', sticker: true }, layout: 'slots'
-  },
-  autodog: {
-    title: 'Automatic Dog Training System', kind: 'Founder & Design Team Lead', photo: 'Harness on dog', color: '#C9B79C',
-    blurb: 'A harness that teaches a dog basic obedience on its own, so owners don\'t need a professional trainer.',
-    writeup: 'In 2020 my family paid $3,000 to have our dog Jess professionally trained. Within weeks of coming home she was back to her old aggressive habits. Watching training videos afterward, I saw that obedience training comes down to a few rules: reward the right behavior and correct the wrong one, immediately and every time. People struggle to be that consistent. A device does not.',
-    process: 'So I decided to build one. I made a working proof of concept that trains four basic commands: sit, down, come and heel. The harness uses sensors to track the dog\'s position and tell whether a command was followed, and a leash with a belt clip tracks obedience to the come and heel commands.',
-    outcome: 'Since then I secured outside funding, and we are now in phase 2: building a version for user testing and animal studies.',
-    role: 'Founder & Design Team Lead',
-    team: 'Software Dev, ECE, Animal Science, Industrial Design',
-    tools: 'C++, Python, PCB Design, 3D Printing, Fusion 360, Ansys',
-    img: 'images/dog.webp', alt: 'Dog wearing the training harness',
-    link: 'https://autodog.framer.website', linkText: 'Check out the project website',
-    layout: 'feature',
-    gallery: ['images/dog.webp', 'images/autodog-harness.jpg', 'images/autodog-leash.jpg', 'images/autodog-pcb.png']
-  },
-  spa: {
-    title: 'SPA', kind: 'Alternate Navigation Research Fellow', photo: 'Logo', color: '#C9D4C5',
-    blurb: 'I am developing a sensor fusion framework that combines different navigation technologies so hypersonic vehicles can navigate without GPS.',
-    writeup: 'Hypersonic vehicles rely on GPS to know where they are. When GPS is denied, they have to fall back on other sensors: star trackers and RF beacons that reference the outside world, and inertial or quantum sensors that work on their own but drift over time. None of them is accurate enough alone, and position error grows the further a system moves away from GPS.',
-    process: 'My work is developing a generalized framework for alternate navigation. Each navigation technology is treated as an input: a source of position information with its own error behavior, modeled from published hardware specifications. I build the sensor fusion algorithm that combines those inputs into a single position estimate, and we run the fused solution in HOTSHOT simulations to measure its effect on the vehicle’s flight.',
-    outcome: 'The framework lets the team compare navigation technologies on equal footing and determine which are most effective for hypersonic alternate navigation. I joined as a research intern and continue as a fellow, playing a central role in shaping the framework. The program is sponsored by Systems Planning & Analysis (SPA) through Virginia Tech’s National Security Institute.',
-    role: 'Research Fellow, sensor fusion algorithms',
-    team: 'Faculty mentor Dr. Austin Phoenix, student researchers',
-    tools: 'Sensor fusion, algorithm development, sensor error modeling, uncertainty propagation, HOTSHOT simulation',
-    img: 'images/spa.png', zoom: 1.8, layout: 'work', logo: 'spa'
-  },
-  smx: {
-    title: 'SMX', kind: 'Software engineer', photo: 'Logo', color: '#DCEAF6',
-    blurb: 'Software engineer at a cloud and C5ISR company serving defense, intelligence and commercial clients.',
-    writeup: 'SMX, formerly Smartronix, designs, builds, manages and secures mission critical cloud systems for highly regulated organizations, from the Department of Defense and the intelligence community to Fortune 1000 companies. It holds Premier partner status with AWS, Microsoft Azure and Google Cloud.',
-    process: 'I worked on cloud infrastructure and testing: writing Terraform, building and running automated CI test pipelines, and debugging deployments in secure cloud environments.',
-    outcome: 'About two years of professional software development on mission focused cloud systems. I am also an AWS Certified Solutions Architect. I moved on from cloud software to pursue aerospace engineering, to learn how to design physical objects and systems.',
-    role: 'Software Engineer',
-    team: 'Internal Services',
-    tools: 'Terraform, AWS, CI/CD testing, debugging',
-    link: 'https://www.smxtech.com/', linkText: 'Visit the SMX website',
-    img: 'images/smx.png', logo: 'smx', nudgeX: -14, layout: 'work'
-  }
-};
+      autodog: { title: 'Automatic Dog Training System', kind: 'Founder & Design Team Lead', photo: 'Harness on dog', color: '#C9B79C', blurb: 'A harness that teaches a dog basic obedience on its own, so owners don\'t need a professional trainer.', link: 'https://autodog.framer.website', linkText: 'Check out the project website',
+        writeup: 'In 2020 my family paid $3,000 to have our dog Jess professionally trained. Within weeks of coming home she was back to her old aggressive habits. Watching training videos afterward, I saw that obedience training comes down to a few rules: reward the right behavior and correct the wrong one, immediately and every time. People struggle to be that consistent. A device does not.',
+        process: 'So I decided to build one. I made a working proof of concept that trains four basic commands: sit, down, come and heel. The harness uses sensors to track the dog\'s position and tell whether a command was followed, and a leash with a belt clip tracks obedience to the come and heel commands.',
+        outcome: 'Since then I secured outside funding, and we are now in phase 2: building a version for user testing and animal studies.',
+        role: 'Founder & Design Team Lead', team: 'Software Dev, ECE, Animal Science, Industrial Design', tools: 'C++, Python, PCB Design, 3D Printing, Fusion 360, Ansys' },
+      abr: { title: 'Malawi ABR', kind: 'Biomedical', photo: 'Screening device', color: '#BCC6DA', blurb: 'A low cost ABR hearing screening device for Malawi.' },
+      jeans: { title: 'Custom Garment Design', kind: 'Materials and processes lab', photo: 'Before and after', color: '#B4C0D3', blurb: 'Upcycling oversized pants into custom fit jeans.' },
+      hoian: { title: 'Hoi An Tailoring', kind: 'Clothing design', photo: 'Garment on form', color: '#D7B29A', blurb: 'Designing and making custom garments with tailors in Hoi An, Vietnam.' },
+      housing: { title: 'Finline Stools', kind: 'Studio Project', photo: 'Stools', color: '#C4BFD6',
+        blurb: 'A three legged stool in cherry and blued steel, designed to hold one person and pack into a shoebox.', writeup: 'The brief for our industrial design summer studio was to build something that holds the weight of one person, made for ourselves, with every piece fitting inside a shoebox.', process: 'Our team of three sketched ideas, built cardboard mockups, and made a low fidelity prototype together. I modeled the design in 3D to get the proportions right. Then each of us designed and built our own stool. For mine, I welded and bent the steel tube legs, CNC machined parts, and tested different woods, stains and finishes. I settled on a cherry leg, blued steel legs, and a black washed top that still lets the grain show through.', outcome: 'I use my stool every day as my coffee table by the couch. It was my second woodworking project and my first time designing alongside artists instead of only engineers.', role: 'Design & fabrication', team: 'Team of 3 with Julia Hocker and Alyssa Rasinski, math and creative design majors', tools: 'Fusion 360, CAM, MIG welding, woodworking, CMF testing, 3D printing, cardboard prototyping' },
+      histo: { title: 'Histotripsy', kind: 'Research', photo: 'Prototype', color: '#D3C9A6', blurb: '[One line summary of the project.]' },
+      p7: { title: 'Systems IDE', kind: 'UI/UX Design', photo: 'Image', color: '#BFCBC2', blurb: '[One line summary of the project.]' },
+      p8: { title: '[Project]', kind: '[Discipline]', photo: 'Image', color: '#D8C3BD', blurb: '[One line summary of the project.]' },
+      p9: { title: '[Project]', kind: '[Discipline]', photo: 'Project image', color: '#BAC6CF', blurb: '[One line summary of the project.]' },
+      work1: { title: 'SPA', kind: 'Hypersonic Alternate Navigation Research Fellow', photo: 'Logo or photo', color: '#C9D4C5',
+        blurb: 'I am developing a sensor fusion framework that combines different navigation technologies so hypersonic vehicles can navigate without GPS.', writeup: 'Hypersonic vehicles rely on GPS to know where they are. When GPS is denied, they have to fall back on other sensors: star trackers and RF beacons that reference the outside world, and inertial or quantum sensors that work on their own but drift over time. None of them is accurate enough alone, and position error grows the further a system moves away from GPS.', process: 'My work is developing a generalized framework for alternate navigation. Each navigation technology is treated as an input: a source of position information with its own error behavior, modeled from published hardware specifications. I build the sensor fusion algorithm that combines those inputs into a single position estimate, and we run the fused solution in HOTSHOT simulations to measure its effect on the vehicle’s flight.', outcome: 'The framework lets the team compare navigation technologies on equal footing and determine which are most effective for hypersonic alternate navigation. I joined as a research intern and continue as a fellow, playing a central role in shaping the framework. The program is sponsored by Systems Planning & Analysis (SPA) through Virginia Tech’s National Security Institute.', role: 'Research Fellow, sensor fusion algorithms', team: 'Faculty mentor Dr. Austin Phoenix, student researchers', tools: 'Sensor fusion, algorithm development, sensor error modeling, uncertainty propagation, HOTSHOT simulation' },
+      work2: { title: 'SMX', kind: 'Software engineer', photo: 'Logo or photo', color: '#DCEAF6',
+        blurb: 'Software engineer at a cloud and C5ISR company serving defense, intelligence and commercial clients.', writeup: 'SMX, formerly Smartronix, designs, builds, manages and secures mission critical cloud systems for highly regulated organizations, from the Department of Defense and the intelligence community to Fortune 1000 companies. It holds Premier partner status with AWS, Microsoft Azure and Google Cloud.', process: 'I worked on cloud infrastructure and testing: writing Terraform, building and running automated CI test pipelines, and debugging deployments in secure cloud environments.', outcome: 'About two years of professional software development on mission focused cloud systems. I am also an AWS Certified Solutions Architect. I moved on from cloud software to pursue aerospace engineering, to learn how to design physical objects and systems.', role: 'Software Engineer', team: 'Internal Services', link: 'https://www.smxtech.com/', linkText: 'Visit the SMX website', tools: 'Terraform, AWS, CI/CD testing, debugging' },
+      work3: { title: '[Company]', kind: 'HVAC installation', photo: 'Logo or photo', color: '#C5CCD8', blurb: '[One line about the role.]' }
+    };;
 
-const INTRO_PHOTO = 'images/mateo.jpg';
+const GALLERIES = {
+      autodog: [
+        { src: 'images/dog.webp', pos: '50% 50%' },
+        { src: 'images/autodog-harness.jpg', pos: '50% 50%' },
+        { src: 'images/autodog-leash.jpg', pos: '50% 50%' },
+        { src: 'images/autodog-pcb.png', pos: '50% 50%' },
+        { src: '', pos: '50% 50%' },
+        { src: '', pos: '50% 50%' },
+        { src: '', pos: '50% 50%' },
+        { src: '', pos: '50% 50%' },
+        { src: '', pos: '50% 50%' }
+      ],
+      housing: [
+        { src: 'images/finline-stools.jpg', pos: '50% 50%' },
+        { src: 'images/stools-2.jpg', pos: '50% 50%' },
+        { src: 'images/stools-3.jpg', pos: '50% 50%' },
+        { src: 'images/stools-4.jpg', pos: '50% 50%' },
+        { src: 'images/stools-5.jpg', pos: '50% 50%' },
+        { src: 'images/stools-6.jpg', pos: '50% 50%' },
+        { src: 'images/stools-7.jpg', pos: '50% 50%' },
+        { src: 'images/stools-8.jpg', pos: '50% 50%' },
+        { src: 'images/stools-9.jpg', pos: '50% 50%' }
+      ]
+    };;
 
-// Layout: three columns; each row holds tiles with a height in px.
-const LAYOUT = [
-  { flex: '1 1 0',    rows: [[['intro', 420]], [['jeans', 382]]] },
-  { flex: '1 1 0',    rows: [[['ide', 289]], [['stools', 513]]] },
+// ---------- Layout (from Mockup 143) ----------
+const SOON = ['jeans', 'p7'];
+const COLUMNS = [
+  { flex: '1 1 0', rows: [[['intro', 420]], [['jeans', 382]]] },
+  { flex: '1 1 0', rows: [[['p7', 289]], [['housing', 513]]] },
   { flex: '1.45 1 0', rows: [[['autodog', 818]]] }
 ];
 // Reading order when the grid drops to two columns (below 800px).
-const ORDER = { intro: 1, ide: 2, stools: 2, autodog: 3, jeans: 7 };
-// Heights are designed at a 1360px grid width and scale with it.
+const ORDER = { intro: 1, housing: 2, autodog: 3, heading: 4, work1: 5, work2: 6, jeans: 7, p7: 2 };
 const H = (h) => `calc(${h} / 1360 * 100cqw)`;
-
-const LABELS = ['Hero shot', 'Sketch', 'Prototype', 'Detail', 'Testing', 'In use', 'Final'];
-const TONES = [0, -0.12, 0.2, -0.22, 0.32, -0.06, 0.12];
-const ANIM_MS = 250;
 const EMAIL = 'lucasa24@vt.edu';
+const ANIM_MS = 250;
 
-// ---------- Rendering ----------
+// ---------- Helpers ----------
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function shade(hex, t) {
@@ -402,191 +214,201 @@ function shade(hex, t) {
   return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`;
 }
 
-// If an image file is missing, remove it so the colored placeholder shows instead.
-function imgTag(src, alt, style) {
-  return `<img src="${esc(src)}" alt="${esc(alt)}"${style ? ` style="${style}"` : ''} loading="lazy" onload="this.closest('.tile')?.classList.add('has-img')" onerror="this.remove()">`;
-}
-
-function introHTML(h) {
-  return `<a href="#" class="intro" aria-label="About Mateo" style="height:${H(h)};order:${ORDER.intro}">
-    <span class="photo">${imgTag(INTRO_PHOTO, 'Mateo')}</span>
-    <span class="hello">Hi, I'm <span class="red">Mateo</span>.</span>
-  </a>`;
-}
-
-function headingHTML(h) {
-  return `<h2 class="section-heading" style="height:${H(h)}"><span><span class="red">2+ Years</span> of Work Experience</span></h2>`;
+// ---------- Tiles ----------
+function tileInner(id, p) {
+  const cap = `<span class="tile-cap"><b>${esc(p.title)}</b><span>${esc(p.kind)}</span></span>`;
+  if (id === 'autodog') {
+    return `<img class="fill" src="images/dog.webp" alt="Dog wearing the AutoDog harness">${cap}`;
+  }
+  if (id === 'p7') {
+    return `<img class="stools-img" src="images/agnostic-ide.webp" alt="Agnostic IDE">
+      <span class="sticker" aria-hidden="true">Interactive demo coming soon 12/18</span>${cap}`;
+  }
+  if (id === 'housing') {
+    return `<img class="stools-img" src="images/finline-poster.png" alt="Finline Stools">${cap}`;
+  }
+  if (id === 'jeans') {
+    return `<img class="fill" src="images/custom-garment.jpg" alt="Upcycled jeans">
+      <span class="band-clip" aria-hidden="true"><span class="band">Coming soon &nbsp;·&nbsp; 12/18</span></span>${cap}`;
+  }
+  return cap;
 }
 
 function tileHTML(id, h) {
   const p = PROJECTS[id];
-  let img = '';
-  if (p.img && p.logo) {
-    const nudge = p.nudgeX ? `transform:translateX(${p.nudgeX}px)` : '';
-    img = `<span class="logo-wrap">${imgTag(p.img, p.alt || p.title, nudge)}</span>`;
-  } else if (p.img) {
-    const zoom = p.zoom ? `transform:scale(${p.zoom})` : '';
-    img = `<span class="img-wrap">${imgTag(p.img, p.alt || p.title, zoom)}</span>`;
-  }
-  const band = p.soon && p.soon.date && p.soon.sticker
-    ? `<span class="banner-wrap" aria-hidden="true"><span class="sticker">Interactive demo coming soon ${p.soon.date}</span></span>`
-    : p.soon && p.soon.date
-    ? `<span class="banner-wrap" aria-hidden="true"><span class="banner" style="top:${p.soon.top}">Coming soon &nbsp;·&nbsp; ${p.soon.date}</span></span>`
-    : '';
-  const label = p.soon ? `${p.title}, coming soon` : `Open ${p.title}`;
-  const cls = `tile${p.soon ? ' soon' : ''}${p.frame ? ' frame' : ''}`;
-  const bg = p.frame ? 'transparent' : p.color;
-  return `<button class="${cls}" data-id="${id}" aria-label="${esc(label)}" aria-disabled="${!!p.soon}" style="height:${H(h)};background:${bg};order:${ORDER[id] || 0}">
-    <span class="placeholder">[${esc(p.photo)}]</span>
-    ${img}
-    ${band}
-    <span class="caption"><b>${esc(p.title)}</b><span>${esc(p.kind)}</span></span>
-  </button>`;
+  const soon = SOON.includes(id);
+  const stools = id === 'housing' || id === 'p7';
+  const cls = ['tile', soon ? 'soon' : '', stools ? 'stools-tile' : ''].filter(Boolean).join(' ');
+  const bg = stools ? 'transparent' : p.color;
+  const label = soon ? `${p.title}, coming soon` : `Open ${p.title}`;
+  return `<button class="${cls}" data-tile="${id}" aria-label="${esc(label)}" aria-disabled="${soon}"
+    style="height:${H(h)};background:${bg};order:${ORDER[id] || 0}">${tileInner(id, p)}</button>`;
 }
 
-function cellHTML(id, h) {
-  if (id === 'intro') return introHTML(h);
-  if (id === 'heading') return headingHTML(h);
-  return tileHTML(id, h);
+function introHTML(h) {
+  return `<a href="#" class="intro" aria-label="About Mateo" style="height:${H(h)};order:${ORDER.intro}">
+    <span class="photo"><img src="images/mateo.jpg" alt="Mateo"></span>
+    <span class="hello"><span>Hi, I'm <span class="red">Mateo</span>.</span></span>
+  </a>`;
 }
 
-document.getElementById('grid').innerHTML = LAYOUT.map((col) =>
-  `<div class="col" style="flex:${col.flex}">${col.rows.map((row) =>
-    `<div class="row">${row.map(([id, h]) => cellHTML(id, h)).join('')}</div>`
-  ).join('')}</div>`
-).join('');
+function renderGrid() {
+  const cols = COLUMNS.map((col) => {
+    const rows = col.rows.map((row) => {
+      const tiles = row.map(([id, h]) => (id === 'intro' ? introHTML(h) : tileHTML(id, h))).join('');
+      return `<div class="rw">${tiles}</div>`;
+    }).join('');
+    return `<div class="cw" style="flex:${col.flex}">${rows}</div>`;
+  }).join('');
+  document.getElementById('grid').innerHTML = cols;
+}
 
 // ---------- Book ----------
-const overlay = document.getElementById('overlay');
-let current = null;
-let selected = 0;
-let lastFocus = null;
-let closeTimer = null;
+const ICON_CLOSE = `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"></path></svg>`;
 
-// Photos for the left page. Each: { label, color, src, alt }
-function photoItems(p) {
-  if (p.gallery) {
-    return p.gallery.map((src, i) => ({ label: 'Photo ' + (i + 1), color: p.color, src, alt: `${p.title} photo ${i + 1}` }));
+let state = { open: null, img: 0 };
+let closeTimer = null;
+let toastTimer = null;
+
+function bookModel(id, imgIdx) {
+  const p = PROJECTS[id];
+  const gallery = GALLERIES[id];
+  const isWork = id === 'work1' || id === 'work2';
+  let imgs;
+  let side = [], oldSide = [], oldBottom = [];
+  if (gallery) {
+    imgs = gallery.map((g, i) => ({
+      label: 'Photo ' + (i + 1), alt: p.title + ' photo ' + (i + 1),
+      color: shade(p.color, 0), hasSrc: !!g.src, src: g.src, pos: g.pos,
+      sel: i === imgIdx, pick: i, toggle: true
+    }));
+    oldSide = imgs.slice(1, 5);
+    oldBottom = imgs.slice(5, 9);
+    // AutoDog includes its main photo among the thumbnails so it can be picked again.
+    side = (id === 'autodog' ? imgs : imgs.slice(1)).filter((t) => t.hasSrc);
+  } else {
+    const labels = ['Hero shot', 'Sketch', 'Prototype', 'Detail', 'Testing', 'In use', 'Final'];
+    const tones = [0, -0.12, 0.2, -0.22, 0.32, -0.06, 0.12];
+    const jeansPhotos = { 1: { src: 'images/custom-garment.jpg', alt: 'Custom garment photo' } };
+    imgs = labels.map((label, i) => {
+      const photo = id === 'jeans' ? jeansPhotos[i] : null;
+      return {
+        label, alt: photo ? photo.alt : label, color: shade(p.color, tones[i]),
+        hasSrc: !!photo, src: photo ? photo.src : '', pos: '50% 50%',
+        sel: i === imgIdx, pick: i, toggle: false
+      };
+    });
+    side = imgs.slice(0, 4);
+    oldSide = imgs.slice(0, 4);
+    oldBottom = imgs.slice(4, 7);
   }
-  return LABELS.map((label, i) => ({
-    label, color: shade(p.color, TONES[i]),
-    src: (p.bookImages && p.bookImages[i]) || null,
-    alt: `${p.title} ${label}`
-  }));
+  return { p, imgs, side, oldSide, oldBottom, isWork, gallery };
 }
 
-function thumbHTML(it, i, isSel) {
-  return `<button class="thumb${isSel ? ' sel' : ''}" data-slot="${i}" aria-label="Show ${esc(it.label)}" style="background:${it.color}">
-    ${esc(it.label)}${it.src ? imgTag(it.src, it.alt) : ''}
+function thumbHTML(t, selIdx) {
+  return `<button class="thumb${t.sel ? ' sel' : ''}" data-thumb="${t.pick}" data-toggle="${t.toggle}" aria-label="Show ${esc(t.label)}" style="background:${t.color}">
+    ${esc(t.label)}${t.hasSrc ? `<img src="${esc(t.src)}" alt="${esc(t.alt)}" style="object-position:${t.pos}">` : ''}
   </button>`;
 }
 
-function thumbsHTML(items, idx) {
-  return idx.filter((i) => items[i] && items[i].src).map((i) => thumbHTML(items[i], i, i === selected)).join('');
-}
-
-function leftHTML(p, items) {
-  const pageL = document.getElementById('page-l');
-  const it = items[selected] || items[0];
-
-  if (p.layout === 'feature') {
-    pageL.className = 'page-l centered';
-    const frame = it.src
-      ? `<div class="photo-frame">${imgTag(it.src, it.alt)}</div>`
-      : `<div class="photo-frame"><span class="photo-empty" style="background:${it.color}">[${esc(it.label)}]</span></div>`;
-    pageL.innerHTML = `<div class="photo-wrap">${frame}</div>
-      <div class="thumb-grid">${thumbsHTML(items, items.map((_, i) => i))}</div>`;
-    return;
+function leftHTML(id, imgIdx) {
+  const m = bookModel(id, imgIdx);
+  const p = m.p;
+  const main = m.imgs[imgIdx] || m.imgs[0];
+  if (id === 'autodog') {
+    return `<div style="display:flex">
+        <div class="frame" style="flex:1 1 0;min-width:0;aspect-ratio:1176 / 1431;background:#FBFAF7">${main.hasSrc ? `<img src="${esc(main.src)}" alt="${esc(main.alt)}">` : `<span style="background:${main.color};width:100%;height:100%;display:flex;align-items:center;justify-content:center">[${esc(main.label)}]</span>`}</div>
+      </div>
+      <div class="thumb-grid">${m.side.map((t) => thumbHTML(t)).join('')}</div>`;
   }
-
-  if (p.layout === 'work') {
-    pageL.className = 'page-l centered';
-    if (p.logo === 'spa') {
-      pageL.innerHTML = `<div class="work-stack">
-        <span class="logo-box wide"><img src="${p.img}" alt="SPA, Systems Planning and Analysis logo"></span>
-        <img class="slide" src="images/spa-slide.jpg" alt="SPA Program slide: Hypersonic Alternate Navigation, with project description, objectives and a diagram of navigation sources by increasing uncertainty">
-      </div>`;
-    } else {
-      pageL.innerHTML = `<div class="work-stack">
-        <span class="logo-box square"><img src="${p.img}" alt="SMX logo"></span>
+  if (m.isWork) {
+    if (id === 'work1') {
+      return `<div style="display:flex;flex-direction:column;gap:12px">
+        <span style="display:block;aspect-ratio:16 / 9;overflow:hidden;border-radius:3px"><img src="images/spa.png" alt="SPA, Systems Planning and Analysis logo" style="width:100%;height:100%;object-fit:cover;transform:scale(1.8);display:block"></span>
+        <img src="images/spa-slide.jpg" alt="SPA Program slide: Hypersonic Alternate Navigation" style="width:100%;height:auto;border-radius:3px;display:block">
       </div>`;
     }
-    return;
+    return `<div style="display:flex;flex-direction:column;gap:12px">
+      <span style="display:flex;align-items:center;justify-content:center;aspect-ratio:1 / 1;border-radius:3px;background:#DCEAF6"><img src="images/smx.png" alt="SMX logo" style="width:62%;height:auto;display:block"></span>
+    </div>`;
   }
-
-  // Standard layout (gallery books and slot books)
-  pageL.className = 'page-l';
-  const isGallery = p.layout === 'gallery';
-  const sideIdx = isGallery ? [1, 2, 3, 4] : [0, 1, 2, 3];
-  const bottomIdx = isGallery ? [5, 6, 7, 8] : [4, 5, 6];
-  const main = it.src
-    ? imgTag(it.src, it.alt, 'object-position:50% 50%')
-    : '';
-  const sideHTML = sideIdx.filter((i) => items[i]).map((i) => thumbHTML(items[i], i, i === selected)).join('');
-  const bottomHTML = bottomIdx.filter((i) => items[i]).map((i) => thumbHTML(items[i], i, i === selected)).join('');
-  pageL.innerHTML = `<div class="gallery-top">
-      <div class="main-img" style="background:${it.color}">[${esc(it.label)}]${main}</div>
-      <div class="side">${sideHTML}</div>
+  // Photo books: main photo, thumbnails on the right, row below.
+  const mainCell = `<div class="frame" style="flex:1 1 0;min-width:0;background:${main.color}">${main.hasSrc ? `<img src="${esc(main.src)}" alt="${esc(main.alt)}">` : `[${esc(main.label)}]`}</div>`;
+  return `<div style="display:flex;gap:12px;flex:1 1 auto;min-height:440px">
+      ${mainCell}
+      <div style="width:132px;display:flex;flex-direction:column;gap:12px">${m.oldSide.filter((t) => t).map((t) => thumbHTML(t)).join('')}</div>
     </div>
-    <div class="bottom">${bottomHTML}</div>`;
+    <div style="display:flex;gap:12px;height:128px">${m.oldBottom.map((t) => thumbHTML(t)).join('')}</div>`;
 }
 
-function renderBook() {
-  const p = PROJECTS[current];
-  const items = photoItems(p);
-  if (selected >= items.length) selected = 0;
-
-  document.getElementById('book-kind').textContent = p.kind;
-  document.getElementById('book-title').textContent = p.title;
-  document.getElementById('book-blurb').textContent = p.blurb;
-  document.getElementById('book-writeup').textContent = p.writeup || '[Write-up: the problem, who it was for, and why it mattered.]';
-  document.getElementById('book-process').textContent = p.process || '[Process: research, sketches, prototypes, testing, what changed along the way.]';
-  document.getElementById('book-outcome').textContent = p.outcome || '[Outcome: what got built and what you learned.]';
-  document.getElementById('book-role').textContent = p.role || '[Your role]';
-  document.getElementById('book-team').textContent = p.team || '[Team]';
-  document.getElementById('book-tools').textContent = p.tools || '[Skills used]';
-
-  // The Learn more row only shows for projects with a link.
-  const learn = document.getElementById('learn');
-  const cta = document.getElementById('book-cta');
-  learn.hidden = !p.link;
-  if (p.link) {
-    cta.href = p.link; cta.target = '_blank'; cta.rel = 'noopener';
-    document.getElementById('book-cta-text').textContent = p.linkText || 'Read the case study';
-  }
-
-  // AutoDog's page is wider on the right, matching its photo layout.
-  document.querySelector('.page-r').style.flex = p.layout === 'feature' ? '1.07 1 440px' : '';
-
-  leftHTML(p, items);
+function renderLeft() {
+  const el = document.getElementById('book-left');
+  if (!el || !state.open) return;
+  el.innerHTML = leftHTML(state.open, state.img);
 }
 
-function openBook(id) {
+function openP(id) {
   clearTimeout(closeTimer);
-  current = id;
-  selected = 0;
-  lastFocus = document.activeElement;
-  renderBook();
-  overlay.classList.remove('is-closing');
-  overlay.hidden = false;
-  document.body.style.overflow = 'hidden';
-  document.getElementById('close').focus();
+  state = { open: id, img: 0 };
+  const m = bookModel(id, 0);
+  const p = m.p;
+  const autodog = id === 'autodog';
+  const lmin = (autodog || m.isWork) ? '0px' : '660px';
+  const ljust = (autodog || m.isWork) ? 'center' : 'flex-start';
+  const rflex = autodog ? '1.07' : '1';
+  const copy = {
+    writeup: p.writeup || '[Write-up: the problem, who it was for, and why it mattered.]',
+    process: p.process || '[Process: research, sketches, prototypes, testing, what changed along the way.]',
+    outcome: p.outcome || '[Outcome: what got built and what you learned.]',
+    role: p.role || '[Your role]',
+    team: p.team || '[Team]',
+    tools: p.tools || '[Skills used]'
+  };
+  const link = p.link
+    ? `<div class="learn"><span>Learn more</span>
+         <a class="case" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkText || 'Read the case study')}
+           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+         </a></div>`
+    : '';
+  document.getElementById('overlay-root').innerHTML = `
+    <div class="overlay is-open" id="overlay">
+      <button class="backdrop" data-close aria-label="Close project" tabindex="-1"></button>
+      <div class="wrap">
+        <div class="book" role="dialog" aria-label="${esc(p.title)}">
+          <section class="page-l" id="book-left" style="--lmin:${lmin};--ljust:${ljust}">${leftHTML(id, 0)}</section>
+          <section class="page-r" style="--rflex:${rflex}">
+            <button class="close" data-close aria-label="Close project">${ICON_CLOSE}</button>
+            <p class="kind">${esc(p.kind)}</p>
+            <h2>${esc(p.title)}</h2>
+            <p class="blurb">${esc(p.blurb)}</p>
+            <p class="para">${esc(copy.writeup)}</p>
+            <p class="para">${esc(copy.process)}</p>
+            <p class="para">${esc(copy.outcome)}</p>
+            <dl class="facts">
+              <div><dt>Role</dt><dd>${esc(copy.role)}</dd></div>
+              <div><dt>Team</dt><dd>${esc(copy.team)}</dd></div>
+              <div><dt>Skills used</dt><dd>${esc(copy.tools)}</dd></div>
+            </dl>
+            ${link}
+          </section>
+        </div>
+      </div>
+    </div>`;
 }
 
-function closeBook() {
-  if (overlay.hidden || overlay.classList.contains('is-closing')) return;
-  overlay.classList.add('is-closing');
+function closeP() {
+  const ov = document.getElementById('overlay');
+  if (!ov || ov.classList.contains('is-closing')) return;
+  ov.classList.remove('is-open');
+  ov.classList.add('is-closing');
+  clearTimeout(closeTimer);
   closeTimer = setTimeout(() => {
-    overlay.hidden = true;
-    overlay.classList.remove('is-closing');
-    document.body.style.overflow = '';
-    current = null;
-    if (lastFocus) lastFocus.focus();
+    document.getElementById('overlay-root').innerHTML = '';
+    state = { open: null, img: 0 };
   }, ANIM_MS);
 }
 
-// ---------- Copy email ----------
-let toastTimer = null;
+// ---------- Email copy ----------
 function showToast() {
   const t = document.getElementById('toast');
   t.classList.add('show');
@@ -606,32 +428,31 @@ function copyEmail() {
   try { navigator.clipboard.writeText(EMAIL).then(showToast, fallback); } catch (e) { fallback(); }
 }
 
-document.getElementById('copy-email').addEventListener('click', copyEmail);
-
 // ---------- Events ----------
-document.getElementById('grid').addEventListener('click', (e) => {
-  const tile = e.target.closest('.tile');
-  if (tile && !PROJECTS[tile.dataset.id].soon) openBook(tile.dataset.id);
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-tile],[data-open],[data-close],[data-thumb],[data-copy]');
+  if (!el) return;
+  if (el.hasAttribute('data-copy')) return copyEmail();
+  if (el.hasAttribute('data-tile')) {
+    const id = el.getAttribute('data-tile');
+    if (!SOON.includes(id)) openP(id);
+    return;
+  }
+  if (el.hasAttribute('data-open')) return openP(el.getAttribute('data-open'));
+  if (el.hasAttribute('data-close')) return closeP();
+  if (el.hasAttribute('data-thumb')) {
+    const idx = Number(el.getAttribute('data-thumb'));
+    const toggle = el.getAttribute('data-toggle') === 'true';
+    state.img = toggle && state.img === idx ? 0 : idx;
+    renderLeft();
+  }
 });
-document.querySelector('.logos-wrap').addEventListener('click', (e) => {
-  const hit = e.target.closest('.logo-hit');
-  if (hit) openBook(hit.dataset.id);
-});
-document.getElementById('backdrop').addEventListener('click', closeBook);
-document.getElementById('close').addEventListener('click', closeBook);
-overlay.addEventListener('click', (e) => {
-  const thumb = e.target.closest('.thumb');
-  if (!thumb) return;
-  const i = Number(thumb.dataset.slot);
-  // Photo books: clicking the shown photo again goes back to the main one.
-  // Slot books: clicking a slot shows it.
-  const isGallery = !!PROJECTS[current].gallery;
-  selected = isGallery && selected === i ? 0 : i;
-  renderBook();
-});
+
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeBook();
+  if (e.key === 'Escape' && state.open) closeP();
 });
+
+renderGrid();
 </script>
 </body>
 </html>
