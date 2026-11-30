@@ -55,7 +55,12 @@
   .tile.frame:hover, .tile.frame:focus-visible { box-shadow: none; }
   .tile.frame .img-wrap img { object-fit: contain; transition: filter .2s ease; }
   .tile.frame:hover .img-wrap img, .tile.frame:focus-visible .img-wrap img { filter: drop-shadow(0 14px 32px rgba(0,0,0,.18)); }
-  .logos-banner { display: block; width: 100%; height: auto; margin-top: 16px; }
+  .logos-wrap { position: relative; margin-top: 16px; }
+  .logos-banner { display: block; width: 100%; height: auto; }
+  /* Transparent hit zones over each logo in the banner. */
+  .logo-hit { position: absolute; top: 0; bottom: 0; background: none; border: 0; padding: 0; cursor: pointer; border-radius: 4px; }
+  .logo-hit:hover, .logo-hit:focus-visible { background: rgba(0,0,0,.04); outline: none; }
+  .logo-hit:focus-visible { box-shadow: 0 0 0 2px rgba(0,0,0,.3); }
 
   .tile {
     flex: 1 1 0; min-width: 0; position: relative; border: 0; padding: 0; border-radius: 4px;
@@ -238,7 +243,12 @@
     </nav>
   </header>
   <main class="grid" id="grid"></main>
-  <img class="logos-banner" src="images/logos-banner.png" alt="Logos for SPA, SMX and Virginia Tech National Security Institute">
+  <div class="logos-wrap">
+    <img class="logos-banner" src="images/logos-banner.png" alt="Logos for SPA, SMX and Virginia Tech National Security Institute">
+    <button class="logo-hit" data-id="spa" aria-label="Open SPA project" style="left:0;width:27%"></button>
+    <button class="logo-hit" data-id="smx" aria-label="Open SMX project" style="left:33%;width:26%"></button>
+    <button class="logo-hit" data-id="spa" aria-label="Open SPA project through National Security Institute" style="left:64%;width:36%"></button>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status">
@@ -593,6 +603,10 @@ document.getElementById('copy-email').addEventListener('click', copyEmail);
 document.getElementById('grid').addEventListener('click', (e) => {
   const tile = e.target.closest('.tile');
   if (tile && !PROJECTS[tile.dataset.id].soon) openBook(tile.dataset.id);
+});
+document.querySelector('.logos-wrap').addEventListener('click', (e) => {
+  const hit = e.target.closest('.logo-hit');
+  if (hit) openBook(hit.dataset.id);
 });
 document.getElementById('backdrop').addEventListener('click', closeBook);
 document.getElementById('close').addEventListener('click', closeBook);
