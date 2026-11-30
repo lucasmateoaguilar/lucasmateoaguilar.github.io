@@ -43,6 +43,19 @@
   .grid { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
   .col { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
   .row { display: flex; gap: 16px; }
+  /* Tiles scale with the grid width; below 800px the grid drops to two columns. */
+  .grid { container-type: inline-size; }
+  @media (max-width: 799px) {
+    .grid { display: grid !important; grid-template-columns: 1fr 1fr; align-items: start; }
+    .col, .row { display: contents !important; }
+  }
+  /* Frame tiles show their whole image on the page background, with no caption. */
+  .tile.frame { background: transparent !important; }
+  .tile.frame .caption { display: none; }
+  .tile.frame:hover, .tile.frame:focus-visible { box-shadow: none; }
+  .tile.frame .img-wrap img { object-fit: contain; transition: filter .2s ease; }
+  .tile.frame:hover .img-wrap img, .tile.frame:focus-visible .img-wrap img { filter: drop-shadow(0 14px 32px rgba(0,0,0,.18)); }
+  .logos-banner { display: block; width: 100%; height: auto; margin-top: 16px; }
 
   .tile {
     flex: 1 1 0; min-width: 0; position: relative; border: 0; padding: 0; border-radius: 4px;
@@ -225,6 +238,7 @@
     </nav>
   </header>
   <main class="grid" id="grid"></main>
+  <img class="logos-banner" src="images/logos-banner.png" alt="Logos for SPA, SMX and Virginia Tech National Security Institute">
 </div>
 
 <div class="toast" id="toast" role="status">
@@ -295,15 +309,15 @@ const PROJECTS = {
     role: 'Design & fabrication',
     team: 'Team of 3 with Julia Hocker and Alyssa Rasinski, math and creative design majors',
     tools: 'Fusion 360, CAM, MIG welding, woodworking, CMF testing, 3D printing, cardboard prototyping',
-    img: 'images/finline-stools.jpg', layout: 'gallery',
+    img: 'images/finline-poster.png', frame: true, layout: 'gallery',
     gallery: ['images/finline-stools.jpg', 'images/stools-2.jpg', 'images/stools-3.jpg', 'images/stools-4.jpg',
               'images/stools-5.jpg', 'images/stools-6.jpg', 'images/stools-7.jpg', 'images/stools-8.jpg', 'images/stools-9.jpg']
   },
   ide: {
     title: 'Systems IDE', kind: 'UI/UX Design', photo: 'Image', color: '#BFCBC2',
     blurb: '[One line summary of the project.]',
-    img: 'images/code-graph.jpg', alt: 'Node graph view of Python files for orbital mechanics code',
-    soon: { date: '11/28', top: '42%' }, layout: 'slots'
+    img: 'images/agnostic-ide.webp', alt: 'Agnostic IDE', frame: true,
+    soon: { date: null }, layout: 'slots'
   },
   autodog: {
     title: 'Automatic Dog Training System', kind: 'Founder & Design Team Lead', photo: 'Harness on dog', color: '#C9B79C',
@@ -348,10 +362,14 @@ const INTRO_PHOTO = 'images/mateo.jpg';
 
 // Layout: three columns; each row holds tiles with a height in px.
 const LAYOUT = [
-  { flex: '1 1 280px',    rows: [[['intro', 420]], [['jeans', 544]]] },
-  { flex: '1 1 280px',    rows: [[['stools', 485]], [['ide', 221]], [['spa', 242]]] },
-  { flex: '1.45 1 380px', rows: [[['autodog', 588]], [['heading', 118]], [['smx', 242]]] }
+  { flex: '1 1 0',    rows: [[['intro', 420]], [['jeans', 382]]] },
+  { flex: '1 1 0',    rows: [[['ide', 289]], [['stools', 513]]] },
+  { flex: '1.45 1 0', rows: [[['autodog', 818]]] }
 ];
+// Reading order when the grid drops to two columns (below 800px).
+const ORDER = { intro: 1, ide: 2, stools: 2, autodog: 3, jeans: 7 };
+// Heights are designed at a 1360px grid width and scale with it.
+const H = (h) => `calc(${h} / 1360 * 100cqw)`;
 
 const LABELS = ['Hero shot', 'Sketch', 'Prototype', 'Detail', 'Testing', 'In use', 'Final'];
 const TONES = [0, -0.12, 0.2, -0.22, 0.32, -0.06, 0.12];
@@ -373,14 +391,14 @@ function imgTag(src, alt, style) {
 }
 
 function introHTML(h) {
-  return `<a href="#" class="intro" aria-label="About Mateo" style="height:${h}px">
+  return `<a href="#" class="intro" aria-label="About Mateo" style="height:${H(h)};order:${ORDER.intro}">
     <span class="photo">${imgTag(INTRO_PHOTO, 'Mateo')}</span>
     <span class="hello">Hi, I'm <span class="red">Mateo</span>.</span>
   </a>`;
 }
 
 function headingHTML(h) {
-  return `<h2 class="section-heading" style="height:${h}px"><span><span class="red">2+ Years</span> of Work Experience</span></h2>`;
+  return `<h2 class="section-heading" style="height:${H(h)}"><span><span class="red">2+ Years</span> of Work Experience</span></h2>`;
 }
 
 function tileHTML(id, h) {
@@ -393,11 +411,13 @@ function tileHTML(id, h) {
     const zoom = p.zoom ? `transform:scale(${p.zoom})` : '';
     img = `<span class="img-wrap">${imgTag(p.img, p.alt || p.title, zoom)}</span>`;
   }
-  const band = p.soon
+  const band = p.soon && p.soon.date
     ? `<span class="banner-wrap" aria-hidden="true"><span class="banner" style="top:${p.soon.top}">Coming soon &nbsp;·&nbsp; ${p.soon.date}</span></span>`
     : '';
   const label = p.soon ? `${p.title}, coming soon` : `Open ${p.title}`;
-  return `<button class="tile${p.soon ? ' soon' : ''}" data-id="${id}" aria-label="${esc(label)}" aria-disabled="${!!p.soon}" style="height:${h}px;background:${p.color}">
+  const cls = `tile${p.soon ? ' soon' : ''}${p.frame ? ' frame' : ''}`;
+  const bg = p.frame ? 'transparent' : p.color;
+  return `<button class="${cls}" data-id="${id}" aria-label="${esc(label)}" aria-disabled="${!!p.soon}" style="height:${H(h)};background:${bg};order:${ORDER[id] || 0}">
     <span class="placeholder">[${esc(p.photo)}]</span>
     ${img}
     ${band}
